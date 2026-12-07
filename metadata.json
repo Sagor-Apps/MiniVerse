@@ -1,0 +1,6 @@
+{
+  "name": "MiniVerse",
+  "description": "Offline collection of polished arcade and puzzle mini-games including Tic Tac Toe, Memory Match, 2048, Snake, and Brick Breaker.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

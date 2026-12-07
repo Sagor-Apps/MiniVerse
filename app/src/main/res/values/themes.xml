@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.MiniVerse" parent="android:Theme.DeviceDefault.NoActionBar" />
+
+    <style name="Theme.MiniVerse.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">#FF101229</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_miniverse_splash</item>
+        <item name="postSplashScreenTheme">@style/Theme.MiniVerse</item>
+    </style>
+</resources>

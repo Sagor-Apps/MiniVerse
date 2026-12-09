@@ -25,3 +25,33 @@ data object SnakeRoute
 
 @Serializable
 data object BrickBreakerRoute
+
+@Serializable
+data object SkyHopRoute
+
+@Serializable
+data object SudokuRoute
+
+@Serializable
+data object MinesweeperRoute
+
+@Serializable
+data object PopACritterRoute
+
+@Serializable
+data object ReactionTestRoute
+
+@Serializable
+data object ColorMatchRoute
+
+@Serializable
+data object MathQuizRoute
+
+@Serializable
+data object WordSearchRoute
+
+@Serializable
+data object PatternPulseRoute
+
+@Serializable
+data object ConnectFourRoute

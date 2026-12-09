@@ -23,6 +23,12 @@ enum class SoundEffect {
     POWER_UP,
     WIN,
     GAME_OVER,
+    POP,
+    EXPLOSION,
+    PAD_0,
+    PAD_1,
+    PAD_2,
+    PAD_3,
 }
 
 enum class HapticType {
@@ -75,6 +81,12 @@ class SoundManager(context: Context) {
             SoundEffect.POWER_UP to synthesizeArpeggio(listOf(523.25, 659.25, 783.99, 1046.5), 55, 0.28),
             SoundEffect.WIN to synthesizeArpeggio(listOf(523.25, 659.25, 783.99, 1046.5), 85, 0.30),
             SoundEffect.GAME_OVER to synthesizeArpeggio(listOf(392.0, 349.23, 311.13, 261.63), 95, 0.28),
+            SoundEffect.POP to synthesizeChirp(420.0, 860.0, 55, 0.28),
+            SoundEffect.EXPLOSION to synthesizeChirp(210.0, 75.0, 220, 0.32),
+            SoundEffect.PAD_0 to synthesizeChord(listOf(329.63, 659.25), 210, 0.26),
+            SoundEffect.PAD_1 to synthesizeChord(listOf(277.18, 554.37), 210, 0.26),
+            SoundEffect.PAD_2 to synthesizeChord(listOf(440.00, 880.00), 210, 0.26),
+            SoundEffect.PAD_3 to synthesizeChord(listOf(196.00, 392.00), 210, 0.26),
         )
     }
 

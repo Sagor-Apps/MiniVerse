@@ -6,6 +6,7 @@ import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
@@ -16,7 +17,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -25,10 +25,13 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.PlayArrow
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -49,6 +52,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.R
+import com.miniverse.games.core.model.GameCategory
 import com.miniverse.games.core.theme.MiniVerseBrushes
 import com.miniverse.games.core.ui.GameArtIcon
 import com.miniverse.games.core.ui.MiniVerseLogoCanvas
@@ -62,7 +66,7 @@ fun HomeScreen(
     val state by viewModel.uiState.collectAsStateWithLifecycle()
 
     LazyVerticalGrid(
-        columns = GridCells.Adaptive(minSize = 160.dp),
+        columns = GridCells.Adaptive(minSize = 156.dp),
         modifier = modifier
             .fillMaxSize()
             .statusBarsPadding(),
@@ -72,8 +76,15 @@ fun HomeScreen(
     ) {
         item(span = { GridItemSpan(maxLineSpan) }) {
             HomeHeroHeader(
-                gameCount = state.games.size,
+                gameCount = state.totalGamesCount,
                 totalRounds = state.totalGamesPlayed,
+            )
+        }
+
+        item(span = { GridItemSpan(maxLineSpan) }) {
+            CategoryFilterRow(
+                selected = state.selectedCategory,
+                onSelect = viewModel::selectCategory,
             )
         }
 
@@ -84,6 +95,32 @@ fun HomeScreen(
             GameCard(
                 item = item,
                 onClick = { onOpenGame(item.game.route) },
+            )
+        }
+    }
+}
+
+@Composable
+private fun CategoryFilterRow(
+    selected: GameCategory,
+    onSelect: (GameCategory) -> Unit,
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .horizontalScroll(rememberScrollState()),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        GameCategory.entries.forEach { category ->
+            FilterChip(
+                selected = selected == category,
+                onClick = { onSelect(category) },
+                label = { Text(category.label) },
+                colors = FilterChipDefaults.filterChipColors(
+                    selectedContainerColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.22f),
+                    selectedLabelColor = MaterialTheme.colorScheme.primary,
+                ),
+                modifier = Modifier.testTag("category_chip_${category.name}"),
             )
         }
     }
@@ -191,7 +228,7 @@ private fun GameCard(
     val bestDisplay = if (item.bestScore <= 0) {
         "No record"
     } else {
-        "Best ${item.bestScore} ${game.scoreUnit}"
+        "Best ${item.bestScore}${if (game.scoreUnit == "s" || game.scoreUnit == "ms") game.scoreUnit else " ${game.scoreUnit}"}"
     }
 
     Surface(

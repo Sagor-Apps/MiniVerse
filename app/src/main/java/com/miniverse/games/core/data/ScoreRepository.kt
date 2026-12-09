@@ -36,6 +36,7 @@ class ScoreRepository(context: Context) {
         val SNAKE_WRAP_WALLS = booleanPreferencesKey("snake_wrap_walls")
         val SNAKE_SHOW_DPAD = booleanPreferencesKey("snake_show_dpad")
         val GAME_2048_SAVED_STATE = stringPreferencesKey("game_2048_saved_state")
+        val SUDOKU_SAVED_STATE = stringPreferencesKey("sudoku_saved_state")
 
         fun bestScore(gameId: String) = intPreferencesKey("best_score_$gameId")
         fun gamesPlayed(gameId: String) = intPreferencesKey("games_played_$gameId")
@@ -180,6 +181,20 @@ class ScoreRepository(context: Context) {
                 prefs.remove(Keys.GAME_2048_SAVED_STATE)
             } else {
                 prefs[Keys.GAME_2048_SAVED_STATE] = serializedState
+            }
+        }
+    }
+
+    fun observeSudokuState(): Flow<String?> = dataStore.data.map { prefs ->
+        prefs[Keys.SUDOKU_SAVED_STATE]
+    }
+
+    suspend fun saveSudokuState(serializedState: String?) {
+        dataStore.edit { prefs ->
+            if (serializedState == null) {
+                prefs.remove(Keys.SUDOKU_SAVED_STATE)
+            } else {
+                prefs[Keys.SUDOKU_SAVED_STATE] = serializedState
             }
         }
     }

@@ -58,13 +58,23 @@ import com.example.R
 import com.miniverse.games.core.di.AppContainer
 import com.miniverse.games.core.model.AppSettings
 import com.miniverse.games.core.navigation.BrickBreakerRoute
+import com.miniverse.games.core.navigation.ColorMatchRoute
+import com.miniverse.games.core.navigation.ConnectFourRoute
 import com.miniverse.games.core.navigation.Game2048Route
 import com.miniverse.games.core.navigation.HomeRoute
+import com.miniverse.games.core.navigation.MathQuizRoute
 import com.miniverse.games.core.navigation.MemoryMatchRoute
+import com.miniverse.games.core.navigation.MinesweeperRoute
+import com.miniverse.games.core.navigation.PatternPulseRoute
+import com.miniverse.games.core.navigation.PopACritterRoute
+import com.miniverse.games.core.navigation.ReactionTestRoute
 import com.miniverse.games.core.navigation.SettingsRoute
+import com.miniverse.games.core.navigation.SkyHopRoute
 import com.miniverse.games.core.navigation.SnakeRoute
 import com.miniverse.games.core.navigation.StatsRoute
+import com.miniverse.games.core.navigation.SudokuRoute
 import com.miniverse.games.core.navigation.TicTacToeRoute
+import com.miniverse.games.core.navigation.WordSearchRoute
 import com.miniverse.games.core.theme.MiniVerseBrushes
 import com.miniverse.games.core.theme.MiniVerseTheme
 import com.miniverse.games.core.ui.MiniVerseLogoCanvas
@@ -76,14 +86,34 @@ import com.miniverse.games.features.stats.StatsScreen
 import com.miniverse.games.features.stats.StatsViewModel
 import com.miniverse.games.games.brickbreaker.BrickBreakerScreen
 import com.miniverse.games.games.brickbreaker.BrickBreakerViewModel
+import com.miniverse.games.games.colormatch.ColorMatchScreen
+import com.miniverse.games.games.colormatch.ColorMatchViewModel
+import com.miniverse.games.games.connectfour.ConnectFourScreen
+import com.miniverse.games.games.connectfour.ConnectFourViewModel
 import com.miniverse.games.games.game2048.Game2048Screen
 import com.miniverse.games.games.game2048.Game2048ViewModel
+import com.miniverse.games.games.mathquiz.MathQuizScreen
+import com.miniverse.games.games.mathquiz.MathQuizViewModel
 import com.miniverse.games.games.memorymatch.MemoryMatchScreen
 import com.miniverse.games.games.memorymatch.MemoryMatchViewModel
+import com.miniverse.games.games.minesweeper.MinesweeperScreen
+import com.miniverse.games.games.minesweeper.MinesweeperViewModel
+import com.miniverse.games.games.patternpulse.PatternPulseScreen
+import com.miniverse.games.games.patternpulse.PatternPulseViewModel
+import com.miniverse.games.games.popacritter.PopACritterScreen
+import com.miniverse.games.games.popacritter.PopACritterViewModel
+import com.miniverse.games.games.reactiontest.ReactionTestScreen
+import com.miniverse.games.games.reactiontest.ReactionTestViewModel
+import com.miniverse.games.games.skyhop.SkyHopScreen
+import com.miniverse.games.games.skyhop.SkyHopViewModel
 import com.miniverse.games.games.snake.SnakeScreen
 import com.miniverse.games.games.snake.SnakeViewModel
+import com.miniverse.games.games.sudoku.SudokuScreen
+import com.miniverse.games.games.sudoku.SudokuViewModel
 import com.miniverse.games.games.tictactoe.TicTacToeScreen
 import com.miniverse.games.games.tictactoe.TicTacToeViewModel
+import com.miniverse.games.games.wordsearch.WordSearchScreen
+import com.miniverse.games.games.wordsearch.WordSearchViewModel
 import kotlinx.coroutines.delay
 
 private data class BottomNavTab(
@@ -286,6 +316,136 @@ fun MiniVerseApp(container: AppContainer) {
                             )
                         )
                         BrickBreakerScreen(
+                            viewModel = vm,
+                            onNavigateHome = { navController.popBackStack(HomeRoute, inclusive = false) },
+                        )
+                    }
+
+                    composable<SkyHopRoute> {
+                        val vm: SkyHopViewModel = viewModel(
+                            factory = SkyHopViewModel.Factory(
+                                container.scoreRepository,
+                                container.soundManager,
+                            )
+                        )
+                        SkyHopScreen(
+                            viewModel = vm,
+                            onNavigateHome = { navController.popBackStack(HomeRoute, inclusive = false) },
+                        )
+                    }
+
+                    composable<SudokuRoute> {
+                        val vm: SudokuViewModel = viewModel(
+                            factory = SudokuViewModel.Factory(
+                                container.scoreRepository,
+                                container.soundManager,
+                            )
+                        )
+                        SudokuScreen(
+                            viewModel = vm,
+                            onNavigateHome = { navController.popBackStack(HomeRoute, inclusive = false) },
+                        )
+                    }
+
+                    composable<MinesweeperRoute> {
+                        val vm: MinesweeperViewModel = viewModel(
+                            factory = MinesweeperViewModel.Factory(
+                                container.scoreRepository,
+                                container.soundManager,
+                            )
+                        )
+                        MinesweeperScreen(
+                            viewModel = vm,
+                            onNavigateHome = { navController.popBackStack(HomeRoute, inclusive = false) },
+                        )
+                    }
+
+                    composable<PopACritterRoute> {
+                        val vm: PopACritterViewModel = viewModel(
+                            factory = PopACritterViewModel.Factory(
+                                container.scoreRepository,
+                                container.soundManager,
+                            )
+                        )
+                        PopACritterScreen(
+                            viewModel = vm,
+                            onNavigateHome = { navController.popBackStack(HomeRoute, inclusive = false) },
+                        )
+                    }
+
+                    composable<ReactionTestRoute> {
+                        val vm: ReactionTestViewModel = viewModel(
+                            factory = ReactionTestViewModel.Factory(
+                                container.scoreRepository,
+                                container.soundManager,
+                            )
+                        )
+                        ReactionTestScreen(
+                            viewModel = vm,
+                            onNavigateHome = { navController.popBackStack(HomeRoute, inclusive = false) },
+                        )
+                    }
+
+                    composable<ColorMatchRoute> {
+                        val vm: ColorMatchViewModel = viewModel(
+                            factory = ColorMatchViewModel.Factory(
+                                container.scoreRepository,
+                                container.soundManager,
+                            )
+                        )
+                        ColorMatchScreen(
+                            viewModel = vm,
+                            onNavigateHome = { navController.popBackStack(HomeRoute, inclusive = false) },
+                        )
+                    }
+
+                    composable<MathQuizRoute> {
+                        val vm: MathQuizViewModel = viewModel(
+                            factory = MathQuizViewModel.Factory(
+                                container.scoreRepository,
+                                container.soundManager,
+                            )
+                        )
+                        MathQuizScreen(
+                            viewModel = vm,
+                            onNavigateHome = { navController.popBackStack(HomeRoute, inclusive = false) },
+                        )
+                    }
+
+                    composable<WordSearchRoute> {
+                        val vm: WordSearchViewModel = viewModel(
+                            factory = WordSearchViewModel.Factory(
+                                container.scoreRepository,
+                                container.soundManager,
+                            )
+                        )
+                        WordSearchScreen(
+                            viewModel = vm,
+                            onNavigateHome = { navController.popBackStack(HomeRoute, inclusive = false) },
+                        )
+                    }
+
+                    composable<PatternPulseRoute> {
+                        val vm: PatternPulseViewModel = viewModel(
+                            factory = PatternPulseViewModel.Factory(
+                                container.scoreRepository,
+                                container.soundManager,
+                            )
+                        )
+                        PatternPulseScreen(
+                            viewModel = vm,
+                            onNavigateHome = { navController.popBackStack(HomeRoute, inclusive = false) },
+                        )
+                    }
+
+                    composable<ConnectFourRoute> {
+                        val vm: ConnectFourViewModel = viewModel(
+                            factory = ConnectFourViewModel.Factory(
+                                container.scoreRepository,
+                                container.soundManager,
+                            )
+                        )
+                        ConnectFourScreen(
                             viewModel = vm,
                             onNavigateHome = { navController.popBackStack(HomeRoute, inclusive = false) },
                         )

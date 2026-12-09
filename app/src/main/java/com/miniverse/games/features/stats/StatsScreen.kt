@@ -194,8 +194,13 @@ private fun PerGameStatRow(item: PerGameStatItem) {
             }
 
             Column(horizontalAlignment = Alignment.End) {
+                val formattedBest = when {
+                    item.bestScore <= 0 -> "--"
+                    game.scoreUnit == "s" || game.scoreUnit == "ms" -> "${item.bestScore}${game.scoreUnit}"
+                    else -> item.bestScore.toString()
+                }
                 Text(
-                    text = if (item.bestScore > 0) item.bestScore.toString() else "--",
+                    text = formattedBest,
                     style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
                     color = game.accentColor,
                 )
